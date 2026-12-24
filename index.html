@@ -1,0 +1,118 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connecting</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js" defer></script>
+    <script src="identity.js" defer></script>
+    <script src="deployment.js" defer></script>
+    <script src="progress.js" defer></script>
+    <script src="notes.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <video
+      id="background"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    ></video>
+    <img class="title" src="assets/grah.png" alt="Server title" />
+    <section class="download-panel" aria-label="Server loading progress">
+      <div class="download-heading">
+        <span id="download-status" role="status">ESTABLISHING CONNECTION</span
+        ><strong id="download-percent">CONNECTING</strong>
+      </div>
+      <div
+        id="download-progress"
+        class="download-progress is-indeterminate"
+        role="progressbar"
+        aria-label="File download progress"
+      >
+        <div id="download-fill"></div>
+      </div>
+      <div class="download-details">
+        <span id="download-file">Awaiting server download information</span
+        ><span id="download-count">UPLINK / PENDING</span>
+      </div>
+    </section>
+    <section
+      id="deployment-location"
+      class="deployment-panel"
+      aria-label="Deployment location"
+    >
+      <div id="deployment-artwork" class="deployment-image" hidden>
+        <img id="deployment-image" hidden alt="Deployment map" />
+      </div>
+      <span id="deployment-no-data">No DATA Found</span>
+    </section>
+    <section
+      id="loading-tip"
+      class="loading-tip"
+      data-phase="hidden"
+      aria-label="Field notes"
+      aria-hidden="true"
+    >
+      <div class="notes-frame" aria-hidden="true">
+        <div class="frame-shell"></div>
+        <div class="frame-brackets"></div>
+        <div class="frame-noise"></div>
+        <span class="frame-ticks"></span>
+      </div>
+      <div class="notes-header">
+        <span class="tip-label"
+          >FIELD NOTES - <span id="tip-number">01</span></span
+        ><span class="notes-signal" aria-hidden="true">INTEL / RECEIVED</span>
+      </div>
+      <div id="notes-content" class="notes-content"><p id="tip-text"></p></div>
+    </section>
+    <section class="operator-card" aria-label="Operator identity">
+      <div class="identity-frame" aria-hidden="true">
+        <div class="frame-shell"></div>
+        <div class="frame-brackets"></div>
+        <div class="frame-noise"></div>
+        <span class="frame-ticks"></span>
+      </div>
+      <div class="identity-card">
+        <span class="identity-avatar"
+          ><img id="card-avatar" hidden alt="Steam profile picture" /><span
+            id="card-avatar-missing"
+            class="missing-image"
+          ></span
+        ></span>
+        <span class="identity-copy"
+          ><span class="identity-label">OPERATOR / CONNECTING</span
+          ><strong id="card-name">AWAITING IDENTIFICATION</strong
+          ><span id="card-steamid" class="identity-hint"
+            >AWAITING UPLINK</span
+          ></span
+        >
+      </div>
+    </section>
+    <div class="loading-frame" aria-hidden="true">
+      <div class="frame-shell"></div>
+      <div class="frame-brackets"></div>
+      <div class="frame-noise"></div>
+      <span class="frame-ticks"></span>
+    </div>
+    <div
+      id="native-preview"
+      class="native-preview"
+      hidden
+      aria-label="Connection progress"
+    >
+      <div class="native-preview-status">Lua Started!</div>
+      <div class="native-preview-row">
+        <div class="native-preview-progress"><div></div></div>
+        <button type="button" disabled>Cancel</button>
+      </div>
+    </div>
+    <button id="audio-enable" type="button" hidden>Enable music</button>
+    <audio id="music" preload="none"></audio>
+    <audio id="ambience" preload="auto" loop></audio>
+  </body>
+</html>
